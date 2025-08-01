@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvy86ndxt7oku"]
+
+[ext_resource type="Script" path="res://UserInterface/chat_root.gd" id="1_egkdl"]
+
+[node name="ChatRoot" type="VBoxContainer"]
+offset_right = 600.0
+offset_bottom = 646.0
+script = ExtResource("1_egkdl")
+
+[node name="MessagePanel" type="ScrollContainer" parent="."]
+clip_contents = false
+custom_minimum_size = Vector2(550, 535)
+layout_mode = 2
+
+[node name="ChatContainer" type="HBoxContainer" parent="MessagePanel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MyMessages" type="VBoxContainer" parent="MessagePanel/ChatContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TheirMessages" type="VBoxContainer" parent="MessagePanel/ChatContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputBar" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="MessageInput" type="TextEdit" parent="InputBar"]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+editable = false
+
+[node name="SendButton" type="Button" parent="InputBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[connection signal="focus_entered" from="InputBar/MessageInput" to="." method="_on_message_input_focus_entered"]
+[connection signal="focus_exited" from="InputBar/MessageInput" to="." method="_on_message_input_focus_exited"]
+[connection signal="pressed" from="InputBar/SendButton" to="." method="_on_send_pressed"]

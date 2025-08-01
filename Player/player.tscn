@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://bo1f81xjssjol"]
+
+[ext_resource type="Script" path="res://Player/player.gd" id="1_v68ue"]
+[ext_resource type="Texture2D" uid="uid://chsnm58brupsi" path="res://icon.svg" id="2_h2xuc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o1rei"]
+radius = 35.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_37ukn"]
+radius = 55.0364
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_4edgi"]
+properties/0/path = NodePath(".:syncPos")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_v68ue")
+SPEED = 500
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("2_h2xuc")
+
+[node name="HitBox" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_o1rei")
+
+[node name="ActionBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActionBox"]
+shape = SubResource("CircleShape2D_37ukn")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_4edgi")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="."]
+
+[connection signal="body_entered" from="ActionBox" to="." method="_on_action_box_body_entered"]
+[connection signal="body_exited" from="ActionBox" to="." method="_on_action_box_body_exited"]

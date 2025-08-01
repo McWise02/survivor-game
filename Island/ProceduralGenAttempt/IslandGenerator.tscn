@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqojy6t1y27yy"]
+
+[ext_resource type="Script" path="res://Island/ProceduralGenAttempt/island_generator.gd" id="1_wiera"]
+
+[node name="IslandGenerator" type="Node"]
+script = ExtResource("1_wiera")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]

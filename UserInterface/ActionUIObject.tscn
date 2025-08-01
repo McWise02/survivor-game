@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1mmcnxaubaji"]
+
+[ext_resource type="Script" path="res://UserInterface/action_ui_object.gd" id="1_40e72"]
+
+[node name="HBoxContainer" type="HBoxContainer"]
+script = ExtResource("1_40e72")
+
+[node name="ActionName" type="Label" parent="."]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "START CONVERSATION"
+
+[node name="YES" type="Button" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "YES"
+
+[node name="NO" type="Button" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "NO"
+
+[connection signal="pressed" from="YES" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="NO" to="." method="_on_no_pressed"]

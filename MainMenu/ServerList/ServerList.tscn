@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cuyn5mga7fab3"]
+
+[ext_resource type="Script" path="res://MainMenu/ServerList/server_list.gd" id="1_rr643"]
+
+[node name="ServerList" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rr643")
+
+[node name="List" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 438.0
+offset_bottom = 427.0

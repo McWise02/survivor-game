@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://bcckpegto84wy"]
+
+[ext_resource type="Script" path="res://Island/team_island.gd" id="1_120eo"]
+[ext_resource type="PackedScene" uid="uid://bo1f81xjssjol" path="res://Player/player.tscn" id="2_n2n4v"]
+[ext_resource type="PackedScene" uid="uid://dfogyj2c0ajrq" path="res://UserInterface/ui_layer.tscn" id="4_5htpw"]
+[ext_resource type="PackedScene" uid="uid://rlugjkfikkew" path="res://Island/Maps/TileMap1.tscn" id="4_vfe1i"]
+
+[node name="TeamIsland" type="Node2D"]
+script = ExtResource("1_120eo")
+PlayerScene = ExtResource("2_n2n4v")
+
+[node name="TileMap1" parent="." instance=ExtResource("4_vfe1i")]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="0" type="Node2D" parent="SpawnPoints" groups=["PlayerSpawnPoint"]]
+position = Vector2(-316, 4)
+
+[node name="1" type="Node2D" parent="SpawnPoints" groups=["PlayerSpawnPoint"]]
+position = Vector2(-3, -222)
+
+[node name="2" type="Node2D" parent="SpawnPoints" groups=["PlayerSpawnPoint"]]
+position = Vector2(359, -1)
+
+[node name="3" type="Node2D" parent="SpawnPoints" groups=["PlayerSpawnPoint"]]
+position = Vector2(-4, 295)
+
+[node name="UILayer" parent="." instance=ExtResource("4_5htpw")]
+
+[node name="ChatRoot" parent="UILayer" index="3"]
+visible = false
+offset_left = -269.0
+offset_top = -314.0
+offset_right = 331.0
+offset_bottom = 325.0
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[editable path="UILayer"]

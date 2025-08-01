@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfogyj2c0ajrq"]
+
+[ext_resource type="Script" path="res://UserInterface/ui_layer.gd" id="1_ddmf3"]
+[ext_resource type="PackedScene" uid="uid://dmr0fcamx7t56" path="res://UserInterface/virtual_joystick_scene.tscn" id="1_il4x6"]
+[ext_resource type="Script" path="res://UserInterface/actions_list.gd" id="3_hg6r2"]
+[ext_resource type="Texture2D" uid="uid://bkvmydfn5saxg" path="res://UserInterface/textures/joystick_tip.png" id="5_h2ieg"]
+[ext_resource type="PackedScene" uid="uid://cvy86ndxt7oku" path="res://UserInterface/chat_root.tscn" id="5_vxxc2"]
+
+[node name="UILayer" type="CanvasLayer"]
+script = ExtResource("1_ddmf3")
+
+[node name="Virtual Joystick" parent="." instance=ExtResource("1_il4x6")]
+offset_left = 17.0
+offset_top = -271.0
+offset_right = 317.0
+offset_bottom = 29.0
+
+[node name="ActionsList" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 849.0
+offset_top = 45.0
+offset_right = 1143.0
+offset_bottom = 393.0
+script = ExtResource("3_hg6r2")
+
+[node name="ActionList" type="VBoxContainer" parent="ActionsList"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ActionButton" type="TextureButton" parent="."]
+offset_left = 914.0
+offset_top = 488.0
+offset_right = 1014.0
+offset_bottom = 588.0
+texture_normal = ExtResource("5_h2ieg")
+
+[node name="ChatRoot" parent="." instance=ExtResource("5_vxxc2")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -306.0
+offset_right = 300.0
+offset_bottom = 306.0
+grow_horizontal = 2
+grow_vertical = 2

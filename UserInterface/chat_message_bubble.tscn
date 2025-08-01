@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://b20yl4fnra6no"]
+
+[ext_resource type="Script" path="res://UserInterface/chat_message_bubble.gd" id="1_tyugw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nx0ms"]
+
+[node name="ChatMessageBubble" type="Label"]
+custom_minimum_size = Vector2(278, 0)
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 288.0
+offset_bottom = 29.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_nx0ms")
+autowrap_mode = 2
+script = ExtResource("1_tyugw")
